@@ -1,0 +1,21 @@
+LokiTrace v13 file manifest
+       354  README.md
+         0  core/__init__.py
+      1313  core/geometry.py
+      1508  core/path.py
+       232  main.py
+      2259  modules/cad_loader.py
+     17702  modules/dashboard.py
+      2646  modules/dxf_loader.py
+      1138  modules/exporters.py
+      3939  modules/planner.py
+      3102  modules/preprocess.py
+      1172  modules/router.py
+      4907  modules/tracer_controller.py
+       706  modules/vision_features.py
+      2013  modules/vision_fiducials.py
+       354  modules/visited_map.py
+        81  requirements.txt
+       195  samples/markers.json
+      1198  samples/sample_multi_layer.svg
+       205  samples/test_square.svg

@@ -1,0 +1,16 @@
+
+<svg width="300" height="200" xmlns="http://www.w3.org/2000/svg">
+  <g id="Walls">
+    <polyline points="10,10 290,10 290,190 10,190 10,10" fill="none" stroke="black"/>
+  </g>
+  <g id="Plumbing">
+    <line x1="60" y1="50" x2="60" y2="150" stroke="black"/>
+    <line x1="240" y1="50" x2="240" y2="150" stroke="black"/>
+  </g>
+  <g id="Electrical">
+    <polyline points="60,100 240,100" fill="none" stroke="black"/>
+  </g>
+  <g id="Survey">
+    <path d="M 150 50 L 150 150" stroke="black" fill="none"/>
+  </g>
+</svg>

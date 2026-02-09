@@ -1,0 +1,15 @@
+# Core
+opencv-python>=4.10.0.84
+numpy>=1.26
+PyQt6>=6.6
+PyQt6-Qt6>=6.6
+PyQt6-sip>=13.7
+
+# Detection (Ultralytics YOLO, CPU by default)
+ultralytics>=8.3.0
+
+# Optional: barcode reading (install system zbar for full functionality)
+pyzbar>=0.1.9
+
+# Optional: DepthAI for OAK-D devices
+depthai>=2.24.0.0

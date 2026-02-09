@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Retail Audit Heatmap</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; }
+    #canvas { border: 1px solid #ccc; width: 800px; height: 300px; }
+    .legend span { display:inline-block; width:14px; height:14px; margin-right:6px; vertical-align:middle;}
+    .legend div { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h2>Planogram Heatmap</h2>
+  <p>Loads <code>../data/sample_planogram.json</code> and <code>../export/report.json</code>.</p>
+  <canvas id="canvas" width="800" height="300"></canvas>
+  <div class="legend">
+    <div><span style="background:#66bb6a"></span>OK</div>
+    <div><span style="background:#ef5350"></span>MISSING</div>
+    <div><span style="background:#ffa726"></span>FOREIGN</div>
+  </div>
+<script>
+async function loadJSON(url){const r=await fetch(url);return r.json();}
+function draw(planogram, report){
+  const c = document.getElementById('canvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);
+  const bayW = planogram.bay_width_m;
+  const shelves = planogram.shelf_levels_m.length;
+  const shelfH = c.height / shelves;
+  // bins by shelf
+  for(let s=0; s<shelves; s++){
+    const bins = planogram.bins.filter(b=>b.shelf===s);
+    const y0 = s*shelfH;
+    ctx.strokeStyle="#999";
+    ctx.strokeRect(0, y0, c.width, shelfH);
+    bins.forEach(b=>{
+      const x0 = (b.x0/bayW)*c.width;
+      const x1 = (b.x1/bayW)*c.width;
+      const row = report.find(r=>r.bin_id===b.bin_id) || {status:"MISSING"};
+      const color = row.status==="OK" ? "#66bb6a" : (row.status==="FOREIGN" ? "#ffa726" : "#ef5350");
+      ctx.fillStyle = color;
+      ctx.fillRect(x0, y0, x1-x0, shelfH);
+      ctx.strokeStyle="#fff";
+      ctx.strokeRect(x0, y0, x1-x0, shelfH);
+    });
+  }
+}
+(async ()=>{
+  const planogram = await loadJSON("../data/sample_planogram.json");
+  const report = await loadJSON("../export/report.json").catch(_=>[]);
+  draw(planogram, report);
+})();
+</script>
+</body>
+</html>

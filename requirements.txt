@@ -1,0 +1,13 @@
+
+PyQt6>=6.5
+numpy>=1.23
+opencv-python>=4.8
+# For ArUco (optional, enables DICT_4X4_50 detector)
+# opencv-contrib-python>=4.8
+# For DXF (optional)
+# ezdxf>=1.0
+
+matplotlib~=3.10.6
+depthai~=3.0.0
+ultralytics~=8.3.204
+requests~=2.32.5

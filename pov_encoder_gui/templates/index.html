@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POV Encoder Control Panel</title>
+  <style>
+    body { background:#111; color:#eee; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin:0; }
+    header { padding:16px 20px; background:#181818; border-bottom:1px solid #2a2a2a; }
+    h1 { margin:0; font-size:20px; }
+    .container { padding:20px; max-width:1000px; margin:auto; }
+    .card { background:#1c1c1c; border:1px solid #2a2a2a; border-radius:12px; padding:16px; margin-bottom:20px; }
+    input, select, button { background:#101010; color:#eee; border:1px solid #2a2a2a; border-radius:8px; padding:8px 10px; }
+    button { cursor:pointer; background:#2c2f33; }
+    button:hover { background:#3a3f44; }
+    label { display:block; margin-top:10px; font-size:13px; color:#bbb; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; }
+    .row > div { flex:1 1 180px; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; }
+    th, td { border-bottom:1px solid #2a2a2a; padding:8px; font-size:13px; }
+    .small { font-size:12px; color:#9aa; }
+  </style>
+</head>
+<body>
+  <header><h1>POV Encoder — Control Panel</h1></header>
+  <div class="container">
+    <div class="card">
+      <h3>New job</h3>
+      <form id="jobForm">
+        <div class="row">
+          <div><label>Video file<input type="file" name="video" required></label></div>
+          <div><label>Rows<input type="number" name="rows" value="48" min="8" max="256"></label></div>
+          <div><label>Bins<input type="number" name="bins" value="1024" min="64" max="4096" step="64"></label></div>
+          <div><label>FPS<input type="number" name="fps" value="30" min="1" max="120"></label></div>
+          <div><label>Size<input type="number" name="size" value="400" min="128" max="2048" step="64"></label></div>
+          <div><label>RGB<input type="checkbox" name="rgb" checked></label></div>
+          <div><label>Dither<input type="checkbox" name="dither"></label></div>
+          <div><label>Outer EQ<input type="number" name="eq" value="1.0" step="0.1"></label></div>
+        </div>
+        <button type="submit">Start encode</button>
+      </form>
+      <div id="newJobStatus" class="small"></div>
+    </div>
+    <div class="card">
+      <h3>Jobs</h3>
+      <table id="jobsTable">
+        <thead><tr><th>Job</th><th>Status</th><th>Params</th><th>Download</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+<script>
+async function fetchJobs(){
+  const res = await fetch('/api/jobs'); const data = await res.json();
+  const tbody = document.querySelector('#jobsTable tbody'); tbody.innerHTML = '';
+  data.forEach(j=>{
+    const tr = document.createElement('tr');
+    const params = JSON.stringify(j.params || {});
+    tr.innerHTML = `<td>${j.job}</td><td>${j.status}</td><td class="small">${params}</td>
+      <td>${j.has_file ? '<a href="/api/download/'+j.job+'">download</a>' : ''}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+setInterval(fetchJobs, 2000); fetchJobs();
+document.getElementById('jobForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const form = e.target;
+  const fd = new FormData(form);
+  // normalize booleans
+  if(!fd.get('rgb')) fd.set('rgb', 'false');
+  if(!fd.get('dither')) fd.set('dither', 'false');
+  const res = await fetch('/api/encode', { method: 'POST', body: fd });
+  const txt = await res.text();
+  document.getElementById('newJobStatus').textContent = txt;
+  form.reset();
+  fetchJobs();
+});
+</script>
+</body>
+</html>

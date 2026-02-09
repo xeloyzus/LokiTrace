@@ -1,0 +1,60 @@
+{
+  "aisle_id": "A12",
+  "bay_width_m": 0.9,
+  "shelf_levels_m": [
+    0.25,
+    0.55,
+    0.85,
+    1.15
+  ],
+  "bins": [
+    {
+      "bin_id": "bay0_s0_b0",
+      "bay": 0,
+      "shelf": 0,
+      "x0": 0.0,
+      "x1": 0.3,
+      "sku": "SKU_A"
+    },
+    {
+      "bin_id": "bay0_s0_b1",
+      "bay": 0,
+      "shelf": 0,
+      "x0": 0.3,
+      "x1": 0.6,
+      "sku": "SKU_B"
+    },
+    {
+      "bin_id": "bay0_s0_b2",
+      "bay": 0,
+      "shelf": 0,
+      "x0": 0.6,
+      "x1": 0.9,
+      "sku": "SKU_C"
+    },
+    {
+      "bin_id": "bay0_s1_b0",
+      "bay": 0,
+      "shelf": 1,
+      "x0": 0.0,
+      "x1": 0.3,
+      "sku": "SKU_A"
+    },
+    {
+      "bin_id": "bay0_s1_b1",
+      "bay": 0,
+      "shelf": 1,
+      "x0": 0.3,
+      "x1": 0.6,
+      "sku": "SKU_B"
+    },
+    {
+      "bin_id": "bay0_s1_b2",
+      "bay": 0,
+      "shelf": 1,
+      "x0": 0.6,
+      "x1": 0.9,
+      "sku": "SKU_C"
+    }
+  ]
+}
